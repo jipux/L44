@@ -1304,13 +1304,15 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 <style>
 #splash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#161614;color:#e8e6df;font:600 1.3rem system-ui,sans-serif;transition:opacity .35s ease;pointer-events:all}
 #splash img{width:112px;height:112px;border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#splashLogo{width:min(100vw,100vh,760px)}
+#splashLogo svg{display:block;width:100%;height:auto}
 #splash.fin{opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){#splash img{animation:splashPop .6s ease-out both}@keyframes splashPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}}
+@media (prefers-reduced-motion:no-preference){#splash #splashLogo{animation:splashPop .6s ease-out both}@keyframes splashPop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><img alt="" id="splashImg"><span>Ascenseur</span></div>
-<script>(function(){var l=document.querySelector('link[rel="apple-touch-icon"]'),im=document.getElementById("splashImg"),s=document.getElementById("splash"),t0=Date.now(),f=0;if(l&&im)im.src=l.href;function fin(){if(f)return;f=1;s.classList.add("fin");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},450)}function pret(){var r=Math.max(0,700-(Date.now()-t0));setTimeout(fin,r)}if(document.readyState==="complete")pret();else window.addEventListener("load",pret);setTimeout(fin,4000)})();</script>
+<div id="splash" aria-hidden="true"><img alt="" id="splashImg"><div id="splashLogo"></div></div>
+<script>(function(){var l=document.querySelector('link[rel="apple-touch-icon"]'),im=document.getElementById("splashImg"),s=document.getElementById("splash"),t0=Date.now(),f=0;if(l&&im)im.src=l.href;function logoGrand(){try{var b=document.getElementById("splashLogo");if(b&&typeof logoSvg==="function"){b.innerHTML=logoSvg(512,undefined,undefined,true);if(im)im.style.display="none"}}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",logoGrand);else logoGrand();function fin(){if(f)return;f=1;s.classList.add("fin");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},450)}function pret(){var r=Math.max(0,700-(Date.now()-t0));setTimeout(fin,r)}if(document.readyState==="complete")pret();else window.addEventListener("load",pret);setTimeout(fin,4000)})();</script>
 
 <noscript><p style="padding:16px;font-family:sans-serif;color:#fff">Cette application nécessite JavaScript. Ouvrez le fichier dans Safari ou Chrome, pas dans l'aperçu de Fichiers ou de Mail.</p></noscript>
 <button type="button" class="theme-toggle" id="themeToggle" title="Basculer clair / sombre" data-i18n-title="theme.title" aria-label="Basculer en mode clair" aria-pressed="false"><svg class="ico-svg ico-sun" viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></g></svg></button><button type="button" class="app-toggle" id="appToggle" title="Basculer Mobile / Desktop" data-i18n-title="app.toggle" aria-label="Basculer Mobile / Desktop" data-i18n-aria="app.toggle" aria-pressed="false"><svg class="ico-svg ico-monitor" viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20.5h6M12 16.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
@@ -2054,6 +2056,7 @@ var sg=(UI&&UI.cfg&&UI.cfg.sens===-1)?-1:1;
 var d=sg<0?"M7.70 5.86A7.5 7.5 0 1 0 15.17 5.20M19.75 4.80L15.17 5.20L16.05 9.72":"M16.30 5.86A7.5 7.5 0 1 1 8.83 5.20M4.25 4.80L8.83 5.20L7.95 9.72";
 return '<svg class="ico-info ico-svg ico-sens" viewBox="0 0 24 24" width="30" height="30" focusable="false" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
+
 function infoIcones(n,C,joker,bonus,e,sa,avecPref,mode,carton,bonusVal,cartonVal,jokerHtml,saHtml,etageHtml,cartesHtml){
 function col(ic,v){return '<span class="col">'+ic+'<span class="cv">'+v+'</span></span>'}
 function grp(h){return '<span class="grp">'+h+'</span>'}
@@ -2442,15 +2445,14 @@ s.push('<text x="'+(L-6)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-siz
 var fin={},lv=[];
 for(ii=0;ii<n;ii++){var vf=CU[t-1][ii];fin[vf]=(vf in fin&&fin[vf]!==ii)?-1:ii}
 Object.keys(fin).map(Number).sort(function(a,b){return b-a}).forEach(function(val){lv.push({val:val,y:Y(val),p:fin[val]})});
+if(!(0 in fin)){lv.push({val:0,y:Y(0),p:-2});lv.sort(function(a,b){return b.val-a.val})}
 for(qq=1;qq<lv.length;qq++)if(lv[qq].y-lv[qq-1].y<10)lv[qq].y=lv[qq-1].y+10;
 lv.forEach(function(e){
 posE.push(e.y);
-s.push('<text x="'+(L-6)+'" y="'+(e.y+4).toFixed(1)+'" text-anchor="end" font-size="11.5" font-weight="700" fill="'+(e.p>=0?GRAPHE_COULEURS[e.p%GRAPHE_COULEURS.length]:"currentColor")+'">'+e.val+'</text>');
+s.push('<text x="'+(L-6)+'" y="'+(e.y+4).toFixed(1)+'" text-anchor="end" font-size="11.5" font-weight="'+(e.p===-2?400:700)+'" fill="'+(e.p>=0?GRAPHE_COULEURS[e.p%GRAPHE_COULEURS.length]:"currentColor")+'"'+(e.p===-2?' fill-opacity=".7"':'')+'>'+e.val+'</text>');
 delete etq[e.val];
 });
 cles=Object.keys(etq).map(Number).sort(function(a,b){return (a===0?-1:b===0?1:0)||a-b});
-cles.forEach(function(val){var o2=etq[val];etiq(val,o2>=0?GRAPHE_COULEURS[o2%GRAPHE_COULEURS.length]:"currentColor",o2>=0?1:.85)});
-for(v=y0;v<=y1+step/2;v+=step)etiq(v,"currentColor",.6);
 for(k=1;k<=N;k++){
 s.push('<text x="'+X(k).toFixed(1)+'" y="'+(deux&&k%2===1?H-38:H-22)+'" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity=".75">'+k+'</text>');
 }
