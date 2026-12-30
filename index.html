@@ -1345,7 +1345,7 @@ Sections numérotées dans l'ordre où elles apparaissent dans le fichier :
 /* ===== 1. I18N =====
 Pour ajouter une langue : copier un bloc de I18N, le traduire, puis l'ajouter à LANGS. */
 /* Version technique : APP_CODE = code applicatif ; APP_VERSION = majeur.mineur.itération (3e bloc incrémenté à chaque itération) */
-var APP_CODE="L44",APP_VERSION="1.0.119",APP_VER=APP_CODE+"-"+APP_VERSION,APP_VER_COURT=APP_CODE+"-"+APP_VERSION.split(".").slice(0,2).join(".");
+var APP_CODE="L44",APP_VERSION="1.0.121",APP_VER=APP_CODE+"-"+APP_VERSION,APP_VER_COURT=APP_CODE+"-"+APP_VERSION.split(".").slice(0,2).join(".");
 document.title="Ascenseur ("+APP_VER+")";
 (function(){var h=document.getElementById("titreApp");if(h)h.insertAdjacentHTML("beforeend",'<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> ('+APP_VER+')</span>')})();
 var LS_DERN={};
@@ -1601,6 +1601,7 @@ try{lsSet("asc",JSON.stringify({
 joueurs:S.joueurs,typeCartes:S.typeCartes,tours:S.tours,parisParTour:S.parisParTour,
 plisParTour:S.plisParTour,phase:S.phase,paris:S.paris,plis:S.plis,dateDebut:S.dateDebut,numJour:S.numJour||0,optionSansAtout:S.optionSansAtout,nbSansAtout:S.nbSansAtout||0,optionJoker:S.optionJoker,optionBonus:S.optionBonus===true,optionCarton:S.optionCarton===true,plafond:S.plafond||0,gains:S.gains
 }))}catch(e){}
+archiverSiTerminee();
 }
 function loadState(){
 try{
@@ -2852,16 +2853,26 @@ var HISTO_MAX=50;
 function lireHisto(){try{var h=JSON.parse(localStorage.getItem("ascHisto")||"[]");return Array.isArray(h)?h:[]}catch(e){return[]}}
 function archiverPartie(){
   try{
-    if(!S||!S.dateDebut||!S.joueurs||S.joueurs.length<3||!S.tours.length)return;
+    if(!S||!S.joueurs||S.joueurs.length<3||!S.tours.length)return;
+    if(!S.dateDebut){S.dateDebut=new Date().toISOString();save()}
     if(!S.cumuls||S.cumuls.length!==S.tours.length)recomputeCumuls();
     var cum=S.cumuls[S.cumuls.length-1],max=Math.max.apply(null,cum),w=[];
     for(var i=0;i<cum.length;i++)if(cum[i]===max)w.push(S.joueurs[i]);
-    var e={d:S.dateDebut,n:S.numJour||0,w:w,s:max,j:S.joueurs.length,p:S.joueurs.slice(),t:S.tours.map(function(r){return r.slice()})},h=lireHisto(),k=-1,i2;
+    var e={d:S.dateDebut,n:S.numJour||0,w:w,s:max,j:S.joueurs.length,p:S.joueurs.slice(),t:S.tours.map(function(r){return r.slice()})},h=lireHisto(),k=-1,i2,sig=JSON.stringify(e);
+    try{if(localStorage.getItem("ascHistoMarq")===sig)return}catch(e3){}
     for(i2=0;i2<h.length;i2++)if(h[i2].d===e.d){k=i2;break}
     if(k>=0){if(JSON.stringify(h[k])===JSON.stringify(e))return;h[k]=e}else h.push(e);
     h.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
     if(h.length>HISTO_MAX)h=h.slice(0,HISTO_MAX);
     lsSet("ascHisto",JSON.stringify(h));
+    try{localStorage.setItem("ascHistoMarq",sig)}catch(e4){}
+  }catch(e){}
+}
+function archiverSiTerminee(){
+  try{
+    if(!S||!S.joueurs||S.joueurs.length<3||!S.tours||!S.tours.length)return;
+    var m=gameMeta();
+    if(m&&m.nbTours>0&&S.tours.length>=m.nbTours)archiverPartie();
   }catch(e){}
 }
 function libHisto(){var M={fr:"Historique des parties","en-GB":"Game history",es:"Historial de partidas",de:"Spielverlauf",it:"Cronologia delle partite",pt:"Histórico de partidas"};return M[LANG]||"Game history"}
@@ -3368,6 +3379,7 @@ var modeEl=document.getElementById("modeSansAtout");
 var mode=modeEl?modeEl.value:(UI.cfg.mode||"auto");
 if(l.length<3){alert(TR("cfg.alert.min3"));return}
 function lancer(){
+archiverSiTerminee();
 if(nomsEl){nomsEl.value=""}
 var jokEl=document.getElementById("optionJoker");
 var bonEl=document.getElementById("optionBonus");
@@ -3397,6 +3409,7 @@ try{alert(TR("err.render")+"\n"+(err&&err.message?err.message:err))}catch(e2){}
 }
 function rejouerMemePartie(){
 if(!S||!S.joueurs||S.joueurs.length<3){alert(TR("cfg.alert.noPrev"));return}
+archiverSiTerminee();
 S={joueurs:S.joueurs.slice(),typeCartes:S.typeCartes,tours:[],parisParTour:[],plisParTour:[],phase:"paris",paris:[],plis:[],dateDebut:new Date().toISOString(),numJour:prochainNumJour(),cumuls:[],optionSansAtout:S.optionSansAtout,nbSansAtout:S.nbSansAtout||0,optionJoker:S.optionJoker,optionBonus:S.optionBonus===true,optionCarton:S.optionCarton===true,plafond:S.plafond||0,gains:normGains(GAINS)};UI.simBonus=null;UI.simCarton=null;
 UItab="saisie";
 memoTab()
