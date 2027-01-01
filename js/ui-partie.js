@@ -948,11 +948,20 @@ if(!bg||bg==="transparent"||/rgba\(0, 0, 0, 0\)/.test(bg))bg=getComputedStyle(do
 if(!bg||bg==="transparent"||/rgba\(0, 0, 0, 0\)/.test(bg))bg="#ffffff";
 var ff=String(cs.fontFamily||"sans-serif").replace(/"/g,"'");
 var inner=new XMLSerializer().serializeToString(svg).replace(/^<svg[^>]*>/,"").replace(/<\/svg>\s*$/,"");
-var tete='<rect x="0" y="0" width="'+W+'" height="'+(H+HD)+'" fill="'+bg+'"/><text x="14" y="'+(HD-(ligne?38:22))+'" font-size="'+fs+'" font-weight="700" fill="currentColor">'+xe(titre)+'</text>'+(ligne?'<text x="14" y="'+(HD-14)+'" font-size="'+fs+'" fill="currentColor" fill-opacity=".75">'+xe(ligne)+'</text>':'');
-var x=('<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(W*k)+'" height="'+Math.round((H+HD)*k)+'" viewBox="0 0 '+W+' '+(H+HD)+'" font-family="'+xe(ff)+'">'+tete+'<g transform="translate(0 '+HD+')">'+inner+'</g></svg>').split("currentColor").join(cs.color);
+var syn=bloc.querySelector(".graphe-synth"),sg="",HS=0;
+if(syn){try{
+var sr=syn.getBoundingClientRect(),gr=svg.getBoundingClientRect(),f=W/(gr.width||W),sc=getComputedStyle(syn).color,sp=[],ox=14,oy=HD+2;
+HS=Math.round(sr.height*f+8);
+[].forEach.call(syn.querySelectorAll(".grp"),function(g,ix){if(!ix)return;var r=g.getBoundingClientRect();sp.push('<rect x="'+(ox+(r.left-sr.left)*f).toFixed(1)+'" y="'+(oy+(r.top-sr.top)*f).toFixed(1)+'" width="'+(2*f).toFixed(1)+'" height="'+(r.height*f).toFixed(1)+'" fill="'+sc+'"/>')});
+[].forEach.call(syn.querySelectorAll("svg"),function(s){var r=s.getBoundingClientRect(),c=s.cloneNode(true);c.setAttribute("x",(ox+(r.left-sr.left)*f).toFixed(1));c.setAttribute("y",(oy+(r.top-sr.top)*f).toFixed(1));c.setAttribute("width",(r.width*f).toFixed(1));c.setAttribute("height",(r.height*f).toFixed(1));c.setAttribute("style","overflow:visible");c.removeAttribute("class");sp.push(new XMLSerializer().serializeToString(c))});
+[].forEach.call(syn.querySelectorAll(".cv"),function(s){var r=s.getBoundingClientRect(),fz=parseFloat(getComputedStyle(s).fontSize)||14;sp.push('<text x="'+(ox+(r.left+r.width/2-sr.left)*f).toFixed(1)+'" y="'+(oy+(r.top+r.height/2-sr.top)*f).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="'+(fz*f).toFixed(1)+'" font-weight="600" fill="'+sc+'">'+xe(s.textContent)+'</text>')});
+sg=sp.join("").split("currentColor").join(sc);
+}catch(e5){sg="";HS=0}}
+var tete='<rect x="0" y="0" width="'+W+'" height="'+(H+HD+HS)+'" fill="'+bg+'"/><text x="14" y="'+(HD-(ligne?38:22))+'" font-size="'+fs+'" font-weight="700" fill="currentColor">'+xe(titre)+'</text>'+(ligne?'<text x="14" y="'+(HD-14)+'" font-size="'+fs+'" fill="currentColor" fill-opacity=".75">'+xe(ligne)+'</text>':'');
+var x=('<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(W*k)+'" height="'+Math.round((H+HD+HS)*k)+'" viewBox="0 0 '+W+' '+(H+HD+HS)+'" font-family="'+xe(ff)+'">'+tete+sg+'<g transform="translate(0 '+(HD+HS)+')">'+inner+'</g></svg>').split("currentColor").join(cs.color);
 var im=new Image();
 im.onload=function(){
-var c=document.createElement("canvas");c.width=Math.round(W*k);c.height=Math.round((H+HD)*k);
+var c=document.createElement("canvas");c.width=Math.round(W*k);c.height=Math.round((H+HD+HS)*k);
 c.getContext("2d").drawImage(im,0,0,c.width,c.height);
 c.toBlob(function(b0){
 if(!b0)return;
