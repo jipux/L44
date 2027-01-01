@@ -360,7 +360,6 @@ CU=cumulsSim(meta,t);}
 var n=JOU.length,W=360,H=254,L=68,R=Math.min(112,Math.max(48,Math.max.apply(null,JOU.map(function(s){return String(s).length}))*7.3+14)),T=14,B=44,i,k,v;
 var mn=0,mx=0;
 for(k=0;k<CU.length;k++)for(i=0;i<n;i++){v=CU[k][i];if(v<mn)mn=v;if(v>mx)mx=v}
-var Nf=(meta&&meta.nbTours>0)?Math.max(meta.nbTours,t):t,bmn=mn,bmx=mx,sp0=Math.max(1,mx-mn),ex2,ys2;
 if(mx===mn)mx=mn+1;
 var span=mx-mn,step=Math.pow(10,Math.floor(Math.log(span/5)/Math.LN10)),mm=span/5/step;
 step*=mm>5?10:(mm>2?5:(mm>1?2:1));

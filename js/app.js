@@ -212,7 +212,7 @@ if(act==="cycle-cartes"){var sCa=document.getElementById("typeCartes");if(sCa){s
 if(act==="cycle-sa"){var sSA=document.getElementById("modeSansAtout");if(sSA){var oSA=["auto","each","none"];sSA.value=oSA[(oSA.indexOf(sSA.value)+1)%3];UI.saChoisi=true;majOptionsChoisies();updateSimu()}return}
 if(act==="toggle-bonus"||act==="toggle-carton"){basculerOption(act==="toggle-bonus"?"optionBonus":"optionCarton");return}
 if(act==="sim-bonus"||act==="sim-carton"){basculerSim(act==="sim-bonus"?"b":"c");return}
-if(act==="toggle-joker"){var b=document.getElementById("optionJoker");var on=b&&b.getAttribute("aria-pressed")==="true";if(b){var nn=(nbJokerEl()+1)%3;b.setAttribute("data-n",String(nn));b.setAttribute("aria-pressed",nn>0?"true":"false");var e=b.querySelector(".option-toggle-etat");}updateSimu();return}
+if(act==="toggle-joker"){var b=document.getElementById("optionJoker");if(b){var nn=(nbJokerEl()+1)%3;b.setAttribute("data-n",String(nn));b.setAttribute("aria-pressed",nn>0?"true":"false");var e=b.querySelector(".option-toggle-etat");}updateSimu();return}
 if(act==="inverser-sens"){
 var os=UI.ordreSelection;
 if(os.length>=3){UI.ordreSelection=[os[0]].concat(os.slice(1).reverse());UI.cfg.sens=-(UI.cfg.sens||1);memoCfg();updateSelectionLists()}

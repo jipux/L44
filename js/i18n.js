@@ -13,7 +13,7 @@ Sections numérotées dans l'ordre où elles apparaissent dans le fichier :
 /* ===== 1. I18N =====
 Pour ajouter une langue : copier un bloc de I18N, le traduire, puis l'ajouter à LANGS. */
 /* Version technique : APP_CODE = code applicatif ; APP_VERSION = majeur.mineur.itération (3e bloc incrémenté à chaque itération) */
-var APP_CODE="L44",APP_VERSION="1.0.207",APP_VER=APP_CODE+"-"+APP_VERSION,APP_VER_COURT=APP_CODE+"-"+APP_VERSION.split(".").slice(0,2).join(".");
+var APP_CODE="L44",APP_VERSION="1.0.208",APP_VER=APP_CODE+"-"+APP_VERSION,APP_VER_COURT=APP_CODE+"-"+APP_VERSION.split(".").slice(0,2).join(".");
 document.title="Ascenseur ("+APP_VER+")";
 (function(){var h=document.getElementById("titreApp");if(h)h.insertAdjacentHTML("beforeend",'<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> ('+APP_VER+')</span>')})();
 var LS_DERN={};

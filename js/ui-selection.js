@@ -51,7 +51,7 @@ function majTitre(){
   soustitre.textContent="";
 }
 function visuelParis(n,somme,sousPari){
-var t="",k,deuxLignes=n>5;
+var t="",k;
 var normaux=[],vertes=[];
 for(k=0;k<n;k++){
 normaux.push('<span class="'+(k<somme?"vis-bleu":(sousPari?"vis-rouge":""))+'">'+(k%2?"¡":"!")+'</span>');
