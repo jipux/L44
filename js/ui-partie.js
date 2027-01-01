@@ -59,8 +59,7 @@ prefInfo=TR("info.partie",{n:S.joueurs.length})+(bonusOn?TR("info.bonusS"):"")+(
 }
 parts.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:2px;width:100%">');
 var choisir=aucuneEnCours||!(S&&S.joueurs&&S.joueurs.length>=3)||!isFinite(meta.etageMax)||!(meta.nbTours>0);
-if(compact&&enCours){}
-else if(choisir)parts.push('<div class="stat stat-choisir">'+TR("info.choose")+'</div>');
+if(choisir)parts.push('<div class="stat stat-choisir">'+TR("info.choose")+'</div>');
 else{var txtInfo=prefInfo+TRN("info.floors",nbSansAtout,{e:meta.etageMax});
 parts.push('<div class="stat ico-ligne" role="img" aria-label="'+esc(txtInfo)+'" title="'+esc(txtInfo)+'">'+infoIcones(S.joueurs.length,S.typeCartes,jokerOn,bonusOn,meta.etageMax,nbSansAtout,prefInfo!=="",meta.mode,cartonOn,S.gains.bonus,S.gains.carton)+'</div>')}
 parts.push('<div class="btns-grille" style="display:grid;grid-template-columns:repeat(2,auto);gap:2px;flex-shrink:0;align-items:center;justify-items:end">');
