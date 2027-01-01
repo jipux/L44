@@ -856,3 +856,4 @@ html body[class] .stats-bloc .stat.stat-choisir{font-size:1.25rem!important;line
 .aide-entete>.aide-logo{flex:none;width:auto;margin:0;justify-content:flex-end}
 html body[class] #app .stats-bloc.partie-finie:not(.bloc-tour){height:80px;min-height:80px;max-height:80px;box-sizing:border-box;overflow:visible}
 html body[class] #app .stats-bloc.partie-finie:not(.bloc-tour)>div:first-child{height:100%;align-items:center}
+.graphe-synth{margin:4px 0 6px}

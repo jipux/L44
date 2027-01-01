@@ -439,7 +439,7 @@ el.forEach(function(e){var cl=GRAPHE_COULEURS[e.i%GRAPHE_COULEURS.length];
 s.push('<text class="etiq-joueur" x="'+(X(t)+8).toFixed(1)+'" y="'+(e.y+4.8).toFixed(1)+'" font-size="13.5" font-weight="'+(ranks[e.i]===1?700:600)+'" fill="'+cl+'">'+esc(JOU[e.i])+'</text>')})}
 s.push('</svg>');
 
-return '<div class="graphe-bloc"><h2>'+(hist?libResultatFinal():TR("chart.title"))+(hist?"":boutonsSimGraphe())+iconePartager(false)+'</h2>'+s.join("")+'</div>';
+return '<div class="graphe-bloc"><h2>'+(hist?libResultatFinal():TR("chart.title"))+(hist?"":boutonsSimGraphe())+iconePartager(false)+'</h2>'+(hist?synthHisto(hist):'')+s.join("")+'</div>';
 }
 function buildClassementFinal(meta){
 if(!S.cumuls||S.cumuls.length!==S.tours.length)recomputeCumuls();
@@ -807,7 +807,7 @@ if(arr)arr.forEach(function(e){try{
 if(!e||typeof e.d!=="string"||isNaN(new Date(e.d))||!Array.isArray(e.p)||e.p.length<3||e.p.length>20||!Array.isArray(e.t)||e.t.length<1||e.t.length>120)return;
 var n=e.p.length;
 if(!e.t.every(function(r){return Array.isArray(r)&&r.length===n&&r.every(function(v){return typeof v==="number"&&isFinite(v)})}))return;
-bons.push({d:e.d,n:parseInt(e.n,10)||0,w:Array.isArray(e.w)?e.w.map(String):[],s:Number(e.s)||0,j:n,p:e.p.map(String),t:e.t.map(function(r){return r.slice()})})
+bons.push({d:e.d,n:parseInt(e.n,10)||0,w:Array.isArray(e.w)?e.w.map(String):[],s:Number(e.s)||0,j:n,c:cleanHC(e.c),p:e.p.map(String),t:e.t.map(function(r){return r.slice()})})
 }catch(x){}});
 if(!bons.length){askConfirm(TR("hi.impErr"),ok,TR("confirm.ok"));return}
 var h=lireHisto(),nv=bons.filter(function(b){return !h.some(function(x){return x.d===b.d})});
@@ -823,7 +823,7 @@ function archiverPartie(){
     if(!S.cumuls||S.cumuls.length!==S.tours.length)recomputeCumuls();
     var cum=S.cumuls[S.cumuls.length-1],max=Math.max.apply(null,cum),w=[];
     for(var i=0;i<cum.length;i++)if(cum[i]===max)w.push(S.joueurs[i]);
-    var e={d:S.dateDebut,n:S.numJour||0,w:w,s:max,j:S.joueurs.length,p:S.joueurs.slice(),t:S.tours.map(function(r){return r.slice()})},h=lireHisto(),k=-1,i2,sig=JSON.stringify(e);
+    var gm=gameMeta(),e={d:S.dateDebut,n:S.numJour||0,w:w,s:max,j:S.joueurs.length,c:{k:S.typeCartes,jk:nbJokerS(S.optionJoker),b:S.optionBonus===true?1:0,ct:S.optionCarton===true?1:0,em:gm.etageMax,sa:gm.sa==="none"?0:(gm.sa==="each"?gm.nbSA:1),m:gm.mode,gb:S.gains.bonus,gc:S.gains.carton},p:S.joueurs.slice(),t:S.tours.map(function(r){return r.slice()})},h=lireHisto(),k=-1,i2,sig=JSON.stringify(e);
     try{if(localStorage.getItem("ascHistoMarq")===sig)return}catch(e3){}
     for(i2=0;i2<h.length;i2++)if(h[i2].d===e.d){k=i2;break}
     if(k>=0){if(JSON.stringify(h[k])===JSON.stringify(e))return;h[k]=e}else h.push(e);
@@ -841,6 +841,30 @@ function archiverSiTerminee(){
   }catch(e){}
 }
 function libHisto(){return TR("hi.title")}
+function cleanHC(c){
+  if(!c||typeof c!=="object")return undefined;
+  var k=Number(c.k),jk=Number(c.jk)||0,em=Number(c.em),sa=Number(c.sa)||0;
+  if(!isFinite(k)||k<20||k>52||!isFinite(em)||em<1)return undefined;
+  sa=Math.max(0,Math.floor(sa));
+  var m=(c.m==="auto"||c.m==="none"||c.m==="each"||c.m==="perso")?c.m:(sa===0?"none":(sa===1?"auto":"each"));
+  var gb=parseInt(c.gb,10)||1,gc=c.gc==="x2"?"x2":(parseInt(c.gc,10)||1);
+  return {k:k,jk:Math.max(0,Math.min(2,Math.floor(jk))),b:c.b?1:0,ct:c.ct?1:0,em:Math.floor(em),sa:sa,m:m,gb:gb,gc:gc};
+}
+function descHisto(e){
+  var n=e.j||(e.p&&e.p.length)||0;
+  if(!n)return "";
+  var c=cleanHC(e.c),s=TR("info.partie",{n:n});
+  if(!c)return s;
+  return s+(c.b?TR("info.bonusS"):"")+(c.ct?TR("info.cartonS"):"")+TR("info.jeu",{C:c.k})+(c.jk?TR("info.jokerS")+(c.jk>1?" ×"+c.jk:""):"")+TR("info.sep")+TRN("info.floors",c.sa,{e:c.em});
+}
+function synthHisto(e){
+  var n=e.j||(e.p&&e.p.length)||0;
+  if(!n)return "";
+  var c=cleanHC(e.c),d=esc(descHisto(e)),h;
+  if(c)h=infoIcones(n,c.k,c.jk,!!c.b,c.em,c.sa,true,c.m,!!c.ct,c.gb,c.gc);
+  else h='<span class="grp"><span class="col">'+icoJoueursSens()+'<span class="cv">'+n+'</span></span></span>';
+  return '<div class="stat ico-ligne graphe-synth" role="img" aria-label="'+d+'" title="'+d+'">'+h+'</div>';
+}
 function detailHisto(e){
   var N=e.t.length;
   return '<div class="histo-detail">'+(N>=2?buildGraphiqueCumuls({nbTours:N},N,e).replace(/<h2[^>]*>[\s\S]*?<\/h2>/,""):'')+'</div>';
