@@ -1,2 +1,2 @@
 # L44
-Whist-like game score HTML application
+Also known as Cntract Whist or Oh Hell
