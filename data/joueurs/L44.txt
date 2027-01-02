@@ -1,0 +1,29 @@
+# L44 — liste de base (« Restaurer la liste de base »)
+# Un prénom par ligne. Les lignes vides et celles qui commencent par # sont ignorées.
+# Après modification, lancer « python build.py » pour régénérer data/joueurs.js (ouverture sans serveur).
+Jean-Marie
+Odile
+Jean-Pascal
+Julien
+Alexandre
+Martin
+Dominique
+Martine F.
+Marie-Claire
+Emmanuel
+Alexine
+Héléna
+Antonin
+François
+Régine
+Christine
+Nicolas
+Elsa
+Julie
+Martine D.
+Jean-Michel
+Marie
+Benoît D.
+Benoît L.
+Sirius
+Béthanie

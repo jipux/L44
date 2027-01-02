@@ -105,7 +105,6 @@ memoTab()
 save();
 safeRender();
 }
-var LISTE_L4L=["Michel","Claire","Rémi","Marion","Matthew","Ludivine","Luc","Oscar","Louise","Margot","Élise","Simon","Mathilde","MarionL","Hubert","Sabine","Isabelle","Christophe","Cédric","Madeleine","Florence","Graham","Nolan","Loris","Léane","Vitali","Jeannelle","Félix","Stéphanie"];
 function ajouterL4L(){var manque=LISTE_L4L.filter(function(n){return LISTE_JOUEURS.indexOf(n)<0});if(!manque.length)return;LISTE_JOUEURS=trierJoueurs(LISTE_JOUEURS.concat(manque));memoriserJoueurs();updateSelectionLists()}
 function restaurerBase(){var manque=LISTE_BASE.filter(function(n){return LISTE_JOUEURS.indexOf(n)<0});if(!manque.length)return;LISTE_JOUEURS=trierJoueurs(LISTE_JOUEURS.concat(manque));try{lsSet("ascBaseVide","0")}catch(e){}memoriserJoueurs();updateSelectionLists()}
 function effacerListe(){var selo=UI.ordreSelection;if(!LISTE_JOUEURS.some(function(n){return selo.indexOf(n)<0}))return;if(!confirm(TR("sel.clearlist.confirm")))return;LISTE_JOUEURS=LISTE_JOUEURS.filter(function(n){return selo.indexOf(n)>=0});try{lsSet("ascBaseVide","1")}catch(e){}if(UI.cfg){UI.cfg.ordre=UI.ordreSelection.slice();memoCfg()}memoriserJoueurs();updateSelectionLists()}

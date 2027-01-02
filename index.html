@@ -13,6 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#161614" id="metaThemeColor">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Ascenseur</title>
 <link rel="stylesheet" href="css/style.css">
 <script>
@@ -52,6 +53,7 @@ if(localStorage.getItem("ascSombre")==="1"){d.classList.add("theme-sombre");var 
 <button type="button" data-action="set-tab" data-tab="reglages" aria-label="Configuration de l’application" data-i18n-aria="nav.reglages.aria"><span class="ico"><svg class="ico-svg ico-gear" viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true"><path d="M10.08 5.06 L10.33 2.55 L13.67 2.55 L13.92 5.06 L15.55 5.73 L17.51 4.14 L19.86 6.49 L18.27 8.45 L18.94 10.08 L21.45 10.33 L21.45 13.67 L18.94 13.92 L18.27 15.55 L19.86 17.51 L17.51 19.86 L15.55 18.27 L13.92 18.94 L13.67 21.45 L10.33 21.45 L10.08 18.94 L8.45 18.27 L6.49 19.86 L4.14 17.51 L5.73 15.55 L5.06 13.92 L2.55 13.67 L2.55 10.33 L5.06 10.08 L5.73 8.45 L4.14 6.49 L6.49 4.14 L8.45 5.73Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span data-i18n="nav.reglages">Réglages</span></button>
 </nav>
 <script type="application/json" data-dico="fr">{"sel.clearlist":"Vider les joueurs sélectionnables","sel.clearlist.confirm":"Supprimer de la liste tous les joueurs non sélectionnés, y compris la liste statique L44 ? Les joueurs déjà sélectionnés sont conservés.","sel.clear":"Tout désélectionner","nav.jeu":"Partie","nav.tour":"Tours","nav.resultats":"Résultats","nav.aide":"Aide","nav.reglages":"Réglages","nav.aria.main":"Navigation principale","nav.jeu.aria":"Configuration de la partie","nav.tour.aria":"Tour en cours","nav.resultats.aria":"Résultats et classement","nav.aide.aria":"Aide et règles du jeu","nav.reglages.aria":"Configuration de l’application","theme.title":"Basculer clair / sombre","theme.toLight":"Basculer en mode clair","theme.toDark":"Basculer en mode sombre","app.toggle":"Basculer Mobile / Desktop","fs.aria":"Activer ou désactiver le mode plein écran","err.render":"Erreur d’affichage.","btn.newGame":"Nouvelle partie","cfg.jeu":"Jeu","cfg.cards.aria":"Nombre de cartes du jeu","cfg.sa":"Sans atout","cfg.sa.aria":"Mode du tour sans atout","cfg.sa.auto":"Un seul","cfg.sa.none":"Aucun","cfg.sa.each":"Chaque joueur","cfg.sa.perso":"Personnalisé","cfg.joker":"Joker","cfg.joker.aria":"Utilisation du joker","cfg.select":"Sélectionnez les joueurs","cfg.add.placeholder":"Ajouter un nouveau joueur","cfg.add.name":"Nom du joueur à ajouter","cfg.add.aria":"Ajouter les joueurs saisis","cfg.import":"Fichier de joueurs à importer","cfg.import.btn":"Importer les joueurs du fichier sélectionné","cfg.pick":"Sélectionner {nom}","cfg.none":"Aucun joueur sélectionné","cfg.player":"Joueur {i} : {nom}","cfg.firstDealer":" (premier donneur)","cfg.up":"Monter {nom}","cfg.down":"Descendre {nom}","cfg.remove":"Retirer {nom}","cfg.min3":"Sélectionnez au moins 3 joueurs pour préparer la prochaine partie, jeu de cartes, joker, tours sans atout, bonus","cfg.play":"Jouer","cfg.sens":"Inverser le sens de rotation","cfg.alert.min3":"Sélectionnez ou saisissez au moins 3 joueurs.","cfg.alert.noPrev":"Aucune partie précédente disponible.","cfg.replay":"Rejouer avec les mêmes joueurs et options","simu.base":"{n} joueurs, jeu de {C} cartes","simu.avecJoker":" avec joker","simu.sansJoker":" sans joker","simu.saTours_1":"{n} tour sans atout","simu.saTours_n":"{n} tours sans atout","simu.etages_1":"{n} étage","simu.etages_n":"{n} étages","simu.extra":" + 1 étage supplémentaire sans atout","cards.20":"20 cartes — sans les 7, 8 et 9","cards.24":"24 cartes — sans les 7 et 8","cards.28":"28 cartes — sans les 7","cards.32":"32 cartes — jeu de base","cards.36":"36 cartes — ajouter les 6","cards.40":"40 cartes — ajouter les 6 et les 5","cards.44":"44 cartes — ajouter les 6, les 5 et les 4","cards.48":"48 cartes — ajouter les 6, les 5, les 4 et les 3","cards.52":"52 cartes — jeu complet","game.actions":"Actions de partie","game.undo":"Annuler le dernier tour","game.floor":"Étage {n} ({sens})","sens.montee":"montée","sens.descente":"descente","sens.sansAtout":"sans atout","th.role.title":"Rôle au tour","th.role":"Rôle","th.player":"Joueur","th.bids":"Paris","th.help":"Aide","th.tricks":"Plis","role.starts":"Commence","role.cuts":"Coupe","role.deals":"Distribue","bid.of":"Demande de {nom}","tricks.of":"Plis de {nom}","ok.bids":"Valider les demandes","edit.bids":"Modifier les demandes","ok.tricks":"Valider les plis","info.partie":"{n} joueurs","info.bonusS":", bonus","info.jeu":", jeu de {C} cartes","info.jokerS":" + joker","info.sep":" : ","info.choose":"Choisissez les joueurs et les options de partie","empty.table":"Aucune donnée pour le moment. Choisissez les joueurs dans le menu {menu} et lancez une partie.","cfg.bonus":"Bonus contrat réussi","cfg.bonus.aria":"Ajouter 1 point quand le contrat est rempli","cfg.carton":"Bonus Carton Plein","cfg.carton.aria":"Ajouter le bonus carton plein quand un joueur remporte tous les plis qu’il avait parié","simu.carton":", avec bonus carton plein","info.cartonS":", bonus carton plein","simu.bonus":", avec bonus","confirm.new":"Une partie est déjà en cours. Créer une nouvelle partie ?\nLa partie actuelle sera effacée.","confirm.ok":"Nouvelle partie","confirm.cancel":"Annuler","chart.title":"Évolution des scores","chart2.title":"Évolution des statistiques","chart.x":"Tour","chart.y":"Score cumulé","chart.aria":"Courbes du score cumulé de chaque joueur, tour après tour","aide.bonus":"Option activable avant la partie (menu Jeu, icône carte avec une coche) : chaque joueur dont le nombre de plis est égal à sa demande reçoit en plus le bonus (+1 par défaut, réglable dans Réglages, section « Gains »). Un contrat à 0 réussi rapporte alors ce bonus.","aide.joker":"Option activable avant le départ (menu Jeu, icône carte avec un J) : ajoute un joker au jeu de cartes ; toucher de nouveau l’icône passe à 2 jokers, puis à 0. Il compte comme une carte du paquet pour déterminer le nombre d’étages. Il peut être utilisé selon la règle choisie par les joueurs ; l’application gère le décompte des cartes et des scores.","aide.carton":"Option activable avant le départ (menu Jeu, icône carte avec une étoile pleine) : un joueur qui avait parié tous les plis du tour et les remporte tous reçoit en plus le bonus carton plein (+1 par défaut, réglable dans Réglages, section « Gains »). Il s’affiche avec une étoile jaune pleine.","aide.comm":"Pendant la saisie des plis, le commentaire de chaque joueur affiche l’icône « contrat rempli » quand ses plis égalent sa demande, et l’étoile jaune pleine en cas de bonus carton plein.","info.floors_1":"{e} étages, {n} tour sans atout","info.floors_n":"{e} étages, {n} tours sans atout","msg.range":"0 à {n}","msg.forbidden":"valeur interdite : {n}","msg.zero":"rien demandé rien fait","msg.perfect":"carton plein","msg.good":"bravo","msg.bad":"zut","res.title":"Résultats","res.after":"Résultats après l’étage {n} ({sens})","mode.detail":"Détail","mode.score":"Score","mode.floors":"Étage","th.floor":"Étage","th.sum.title":"Somme : tour / totaux","th.sum.round":"Somme : tour","th.max.title":"Écart max−min","th.sd.title":"Écart type","th.exp.title":"Espérance","starter.title":"Premier donneur","abbr.sa":"∅","rank.provisional":"Classement provisoire","rank.final":"Classement","th.rank":"Rang","th.score":"Score","score.round":"Score du tour précédent","export.csv":"Exporter la partie au format CSV","export.json":"Exporter la partie au format JSON","copy.aria":"Copier le résumé du classement","share.aria":"Partager le résumé du classement","copied":"Résumé copié.","share.title":"Ascenseur — résultats","sum.start":"Début de partie","pts_1":"pt","pts_n":"pts","csv.floor":"Etage","csv.total":"Cumul","set.title":"Réglages de l’application","set.theme":"Thème","set.theme.help":"Chaque thème définit le fond de page et le fond des rubriques (Aide, Réglages).","theme.bordeaux-vert":"Madrid","theme.vert-bordeaux":"Le Puy","theme.gris-clair-fonce":"Plougastel","theme.gris-fonce-clair":"Les Charmettes","theme.bleu":"Caudéran","theme.bordeaux-bleu":"Lyon","theme.bleu-bordeaux":"Paris","theme.vert-minuit":"Saint-Étienne","theme.bordeaux-minuit":"Bordeaux","theme.sable-ocean-pins":"Soulac","theme.sable-pins-ocean":"Arcachon","theme.bleu-vert":"Grenoble","theme.vert-bleu":"La Riaille","sim.titre":"Prochaine partie","info.titre.cours":"Partie en cours","nv.date":"décembre 2026","nv.body":"Version initiale de Noël. Le premier qui trouvera la signification du code recevra une carte postale.","nv.mail":"Courriel : ","hi.tStat":"Statistiques de la partie","hi.tScore":"Ascenseur\u00a0: évolution des scores","hi.import":"Importer un historique JSON","hi.impErr":"Fichier d’historique non valide.","hi.impNone":"Aucune nouvelle partie à importer.","hi.impConf":"Ajouter {n} partie(s) à l’historique ?","hi.impBtn":"Importer","hi.title":"Historique","hi.export":"Exporter l’historique en JSON","hi.clear":"Vider l’historique","hi.delGame":"Supprimer cette partie","hi.confDel":"Supprimer cette partie de l’historique ?","hi.delBtn":"Supprimer","hi.confClear":"Vider tout l’historique des parties ?","hi.clearBtn":"Vider","hi.share":"Partager","hi.final":"Résultat final","hi.res":"Résultat","hi.resOn":"Partie du","hi.gameOn":"Partie du","set.dark":"Mode sombre","set.display":"Mode d’affichage","set.display.help":"Les boutons 📱 permettent de choisir l’affichage Mobile ou Desktop. Le bouton ☀️ bascule entre le mode sombre et le mode clair.","set.gains":"Gains","set.gains.help":"Les valeurs par défaut (bonus +1, pli 1, bonus carton plein +1) donnent le barème habituel. Pour le carton plein, « ×2 gain du tour » double le score du tour au lieu d’ajouter des points fixes. Les changements s’appliquent aux prochaines parties ; la partie en cours garde son barème.","g.bonus":"Bonus Contrat Rempli","g.pli":"Valeur d’un pli","g.pli.help":"Contrat rempli : demande × valeur. Contrat manqué : −écart × valeur.","g.carton":"Bonus Carton Plein","g.carton.note":"Un joueur remporte tous les plis du tour et l’avait parié : il reçoit ce bonus en plus (points fixes ou doublement du gain du tour). Uniquement si l’option est activée dans le menu Jeu.","g.carton.x2":"×2","g.none":"Aucun","g.carton.title":"Bonus Carton Plein","set.lang":"Langue","set.lang.help":"Choisissez la langue de l’application.","imp.noFile":"Sélectionnez d’abord un fichier de joueurs.","imp.one":"1 joueur importé.","imp.many":"{n} joueurs importés.","imp.readErr":"Impossible de lire le fichier sélectionné.","sub.game":"Partie du {date}, {time}","aide.title":"Aide","aide.regles":"Règles du jeu","aide.rs":"Résultats et statistiques","cfg.reinit":"Réinitialiser la sélection","aide.preparation":"Préparation de la partie","aide.saisie":"Saisie des paris et plis","aide.notes":"Notes de version","aide.apropos":"À propos de l'app","aide.auteur":"Auteur","aide.icones":"Icônes et signification","aide.ic.synth":"Synthèse de la partie","aide.ic.users":"<p><b>Joueurs :</b> nombre de joueurs de la partie.</p>","aide.ic.cards":"<p><b>Cartes :</b> nombre de cartes du jeu (de 20 à 52).</p>","aide.ic.joker":"<p><b>Joker (+n) :</b> n jokers sont ajoutés au jeu (1 ou 2) ; chacun compte comme une carte du paquet. Dans le menu Jeu, toucher l’icône passe de 1 à 2 jokers, puis à 0.</p>","aide.ic.floor":"<p><b>Étages :</b> numéro de l’étage le plus haut, atteint avant la descente. Dans le menu Jeu, toucher cette icône abaisse ce plafond d’un cran ; après 1, on revient au réglage automatique.</p>","aide.ic.sa":"<p><b>Sans atout :</b> carte marquée ∅. Le chiffre indique les tours sans atout : 1 un seul, 0 aucun, * un par joueur.</p>","aide.ic.bonus":"<p><b>Bonus contrat réussi (+n) :</b> points ajoutés à chaque joueur qui réussit sa demande ; n est la valeur réglée dans Réglages.</p>","aide.ic.carton":"<p><b>Bonus Carton Plein (+n) :</b> points ajoutés au joueur qui avait demandé tous les plis du tour et les remporte tous.</p>","aide.ic.btns":"<p><b>Boutons à droite :</b> ⟳ rejouer avec les mêmes joueurs et options ; dossier pour reprendre une partie depuis un fichier ; export de la partie en CSV ; + pour une nouvelle partie.</p>","aide.ic.long":"<p><b>Appui long :</b> sur le nombre de cartes, le sans atout, l’étage le plus haut et le joker, un appui long (environ une demi-seconde) ouvre la liste des valeurs pour choisir directement. Sur le bonus contrat rempli et le bonus carton plein, il ouvre le choix de leur valeur (+1, +2, +5…).</p>","aide.regles.body":["<p>À chaque étage, les joueurs reçoivent un nombre de cartes égal au numéro de l'étage. Ils annoncent ensuite le nombre de plis qu'ils pensent remporter, puis jouent leurs cartes.</p>","<p>La partie monte d'un étage à l'autre jusqu'à l'étage le plus haut, puis redescend. Selon la configuration, un ou plusieurs tours peuvent être joués sans atout.</p>","<p>Le premier joueur de chaque tour est indiqué par l’icône <b>▶</b>. L'ordre des joueurs avance d'une place à chaque tour.</p>","<p><b>Demandes :</b> avant de jouer, chaque joueur annonce un nombre de plis. La somme des demandes ne doit pas obligatoirement être égale au nombre de cartes ; l'application affiche simplement l'écart.</p>","<p><b>Plis :</b> après la manche, saisir le nombre de plis réellement remportés par chaque joueur.</p>","<p><b>Score du tour :</b> si le nombre de plis remportés est égal à la demande, le joueur marque autant de points que sa demande. Sinon, il perd autant de points que l'écart entre sa demande et ses plis.</p>","<p>Exemple : une demande de 3 réussie rapporte +3 ; une demande de 3 avec 1 pli donne -2 ; une demande de 3 avec 5 plis donne -2.</p>","<p><b>Cumul :</b> le score total est la somme des scores de tous les tours. Le meilleur cumul est le premier du classement.</p>"],"aide.stats.body":["<p><b>Σ — Somme :</b> somme des scores du tour pour tous les joueurs. Dans les totaux, c'est la somme des cumuls.</p>","<p><b>|Δ| — Écart maximum :</b> différence entre le meilleur et le moins bon score du tour. Dans les totaux, c'est la différence entre le meilleur et le moins bon cumul.</p>","<p><b>σ — Écart type :</b> mesure la dispersion des scores autour de leur moyenne. Plus il est élevé, plus les écarts entre joueurs sont importants.</p>","<p><b>Ε — Espérance :</b> moyenne des demandes divisée par le nombre de cartes du tour. Elle indique la part moyenne des plis demandée par joueur.</p>","<p><b>Espérance totale :</b> moyenne des demandes de tous les tours joués, divisée par la somme des cartes distribuées sur ces tours.</p>","<p><b>Rang et variation :</b> le rang indique la position au cumul. La variation montre de combien de places le joueur a progressé ou reculé depuis le tour précédent.</p>",""],"aide.preparation.body":["<p><b>Joueurs :</b> sélectionnez au moins 3 joueurs dans la liste ou ajoutez-en de nouveaux. Ordonnez-les par glisser-déposer ou les flèches ; le premier de la liste est le premier donneur.</p>","<p><b>Options :</b> choisissez le nombre de cartes du jeu, le mode des tours sans atout (un seul, aucun ou un par joueur), l’utilisation du joker, le bonus contrat réussi et le bonus carton plein.</p>","<p><b>Simulation :</b> l’aperçu indique le nombre d’étages et de tours sans atout. Le cadre passe en vert lorsque la partie peut être lancée ; cliquez alors sur le logo pour démarrer.</p>"],"aide.saisie.body":["<p><b>Demandes (paris) :</b> saisissez pour chaque joueur le nombre de plis annoncé. La somme n’a pas besoin d’égaler le nombre de cartes ; l’application affiche l’écart avec des allumettes.</p>","<p><b>Couleurs des allumettes :</b> bleues pour les demandes dans la limite du nombre de cartes, vertes pour le dépassement, rouges lorsque toutes les demandes sont saisies mais que leur total est inférieur au nombre de cartes.</p>","<p><b>Plis :</b> après la manche, saisissez le nombre de plis réellement remportés. Les commentaires indiquent les valeurs possibles ou le résultat (contrat rempli, carton plein).</p>"],"aide.resultats.body":["<p><b>Score du tour :</b> si le nombre de plis remportés est égal à la demande, le joueur marque autant de points que sa demande. Sinon, il perd autant de points que l’écart entre sa demande et ses plis.</p>","<p><b>Cumul :</b> le score total est la somme des scores de tous les tours joués.</p>","<p><b>Classement :</b> les joueurs sont classés du meilleur cumul au moins bon cumul. Le meilleur cumul occupe la première place.</p>","<p><b>Variation de rang :</b> elle indique de combien de places un joueur a progressé ou reculé depuis le tour précédent.</p>","<p><b>Modes d’affichage :</b></p>","<p><b>Détail :</b> affiche le score du tour, les demandes, les plis, les cumuls et toutes les statistiques.</p>","<p><b>Score :</b> affiche le rang, le cumul et la variation de rang, avec les totaux statistiques.</p>","<p><b>Étages :</b> affiche la liste des étages joués, avec le score de chaque joueur à chaque étage.</p>"],"aide.apropos.body":["<h3>Créateur</h3>","<p><svg class=\"ico-svg ico-copyleft\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" role=\"img\" aria-label=\"Copyleft\" style=\"vertical-align:-3px\"><circle cx=\"12\" cy=\"12\" r=\"9.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M14.8 9.4A4.2 4.2 0 1 0 14.8 14.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" transform=\"rotate(180 12 12)\"/></svg>&nbsp;2026&nbsp;JP4</p>","<h3>Contacts</h3>","<p>Site web : <a href=\"https://github.com/jipux/L44/wiki\" target=\"_blank\" rel=\"noopener noreferrer\">https://github.com/jipux/L44/wiki</a></p>","<details class=\"aide-sous\"><summary>Contribution</summary>","<p>Les suggestions ou signalements d'anomalies sont les bienvenus : <a href=\"https://github.com/jipux/L44/pulls\" target=\"_blank\" rel=\"noopener noreferrer\">https://github.com/jipux/L44/pulls</a><br><a href=\"https://github.com/jipux/L44/issues\" target=\"_blank\" rel=\"noopener noreferrer\">https://github.com/jipux/L44/issues</a></p>","</details>","<details class=\"aide-sous\"><summary>Licence</summary>","<p>Ce programme est distribué sous les termes de la <b>GNU General Public License version 3</b> (GPLv3).</p>","<p>Vous pouvez le copier, le modifier et le redistribuer, sous réserve de respecter les conditions de la GPLv3. Toute version modifiée et distribuée doit notamment rester sous GPLv3 et donner accès à son code source.</p>","<p>Texte complet de la licence : <a href=\"https://www.gnu.org/licenses/gpl-3.0.fr.html\" target=\"_blank\" rel=\"noopener noreferrer\">GNU General Public License v3</a>.</p>","</details>"],"simu.sep1":", ","simu.sep2":" : ","game.over":"Partie terminée","stats.title":"Statistiques par joueur","stats.ok":"Réussites","stats.pct":"Ratio","stats.bid":"Paris","stats.won":"Plis faits","stats.gap":"Écart m./T","stats.streak":"Meilleure série","stats.best":"Meilleur tour","stats.worst":"Pire tour","stats.at":"{s} (étage {c})","cfg.plafond":"Plafond : étage maximum","cfg.plafond.aria":"Baisser l'étage le plus haut d'un cran (touchez pour changer)","load.game":"Reprendre une partie sauvegardée","load.confirm":"Remplacer la partie en cours par la partie sauvegardée ?","load.err":"Fichier de sauvegarde non reconnu.","sel.restorebase":"Remettre la liste statique L44","edit.tricks":"Modifier les plis du tour précédent","confirm.modplis":"Modifier les plis du dernier tour joué ? Ce tour sera rouvert et son score recalculé après validation.","edit.tour.title":"Corriger le tour {n} (étage {c})","edit.tour.aria":"Corriger le tour {n}","edit.tour.save":"Enregistrer","edit.tour.cancel":"Annuler","edit.tour.err1":"Plis : valeurs de 0 à {c}, total égal à {c}.","edit.tour.err2":"Annonces : total différent de {c}.","tv.toggle":"Mode TV (portrait)"}</script>
+<script src="data/joueurs.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/core.js"></script>
 <script src="js/state.js"></script>
@@ -61,65 +63,73 @@ if(localStorage.getItem("ascSombre")==="1"){d.classList.add("theme-sombre");var 
 <script src="js/app.js"></script>
 <script src="js/boot.js"></script>
 <script>
-/* Nettoyage : retire un ancien service worker et ses caches (installations précédentes) */
-if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf("ascenseur")===0)caches.delete(k)})}).catch(function(){})}
+/* PWA : enregistrement du service worker + invitation à installer */
 (function(){
-var SEL='button.bonus-ico[data-action="toggle-bonus"],button.bonus-ico[data-action="toggle-carton"]',tm=null,mn=null,supp=false,sx=0,sy=0;
-function fermerMenu(){if(mn&&mn.parentNode)mn.parentNode.removeChild(mn);mn=null}
-function ouvrir(btn){
-var k=btn.getAttribute("data-action")==="toggle-bonus"?"bonus":"carton";
-if(typeof GAINS_CHOIX==="undefined"||!GAINS_CHOIX[k])return;
-fermerMenu();supp=true;
-mn=document.createElement("div");mn.className="menu-gains";mn.setAttribute("role","menu");
-mn.style.cssText="position:fixed;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;max-width:min(92vw,360px);padding:8px;border-radius:10px;background:var(--card,#222);border:2px solid var(--blue,#6ea8ff);box-shadow:0 6px 18px rgba(0,0,0,.5)";
-GAINS_CHOIX[k].forEach(function(x){
-var b=document.createElement("button");b.type="button";b.className="sec palette-btn"+(GAINS[k]===x?" palette-active":"");
-b.setAttribute("role","menuitemradio");b.setAttribute("aria-checked",GAINS[k]===x?"true":"false");
-b.style.cssText="min-width:48px;min-height:40px;padding:4px 10px";b.textContent=libCarton(x);
-b.addEventListener("click",function(ev){
-ev.stopPropagation();GAINS[k]=x;GAINS=normGains(GAINS);memoriserGains();fermerMenu();
-if(typeof updateSimu==="function")updateSimu();
-});
-mn.appendChild(b);
-});
-document.body.appendChild(mn);
-var r=btn.getBoundingClientRect(),w=mn.offsetWidth,h=mn.offsetHeight;
-var l=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2)),t=r.top-h-8;if(t<6)t=r.bottom+8;
-mn.style.left=l+"px";mn.style.top=t+"px";
-if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
-}
-document.addEventListener("pointerdown",function(e){
-var b=e.target.closest&&e.target.closest(SEL);
-if(mn&&!(e.target.closest&&e.target.closest(".menu-gains")))fermerMenu();
-if(!b)return;
-sx=e.clientX;sy=e.clientY;clearTimeout(tm);
-tm=setTimeout(function(){tm=null;ouvrir(b)},500);
-},true);
-function annule(){if(tm){clearTimeout(tm);tm=null}}
-document.addEventListener("pointerup",annule,true);
-document.addEventListener("pointercancel",annule,true);
-document.addEventListener("pointermove",function(e){if(tm&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))annule()},true);
-document.addEventListener("click",function(e){
-if(supp&&e.target.closest&&e.target.closest(SEL)){supp=false;e.stopPropagation();e.preventDefault()}
-else supp=false;
-},true);
-document.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest(SEL))e.preventDefault()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")fermerMenu()});
-})();
+var IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+var LANG=(document.documentElement.lang||"fr").slice(0,2);
+var TXT={
+ fr:{t:"Installer Ascenseur",d:"Accès direct depuis l'écran d'accueil, et fonctionne sans connexion.",b:"Installer",n:"Plus tard",ios:"Pour installer : bouton Partager, puis « Sur l'écran d'accueil »."},
+ en:{t:"Install Ascenseur",d:"Open it straight from your home screen and use it offline.",b:"Install",n:"Later",ios:"To install: Share button, then \u201cAdd to Home Screen\u201d."}
+};
+var T=TXT[LANG]||TXT.fr;
 
-document.addEventListener("toggle",function(ev){
-var t=ev.target;
-if(!t||t.tagName!=="DETAILS"||!t.open||!t.classList||!t.classList.contains("aide-sous"))return;
-var all=document.querySelectorAll("#app details.aide-sous");
-for(var i=0;i<all.length;i++){if(all[i]!==t&&all[i].open)all[i].open=false}
-if(UIAideOpen["notes"]){
-UIAideOpen["notes"]=false;
-try{lsSet("ascAideOpen",JSON.stringify(UIAideOpen))}catch(e){}
-var nb=document.querySelector('#app button[data-key="notes"]');
-if(nb){nb.setAttribute("aria-expanded","false");var ch=nb.querySelector(".aide-chevron");if(ch)ch.textContent="\u25be"}
-var nc=document.getElementById("aide-notes");if(nc&&nc.parentNode)nc.parentNode.removeChild(nc);
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+  navigator.serviceWorker.getRegistrations().then(function(rs){
+    rs.forEach(function(r){
+      var u=(r.active&&r.active.scriptURL)||(r.waiting&&r.waiting.scriptURL)||(r.installing&&r.installing.scriptURL)||"";
+      if(u.indexOf("sw.js")<0) r.unregister();
+    });
+  }).catch(function(){});
+  if(window.caches) caches.keys().then(function(ks){
+    ks.forEach(function(k){ if(k.indexOf("ascenseur")===0) caches.delete(k); });
+  }).catch(function(){});
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
 }
-},true);
+
+if(STANDALONE) return;
+var CLE="ascInstallVu";
+function vu(){try{var v=+localStorage.getItem(CLE)||0;return Date.now()-v<30*864e5}catch(e){return false}}
+function marquer(){try{localStorage.setItem(CLE,String(Date.now()))}catch(e){}}
+
+var bann=null;
+function fermer(){ if(bann&&bann.parentNode){bann.parentNode.removeChild(bann)} bann=null; marquer(); }
+
+function afficher(ios){
+  if(bann||vu()||!document.body) return;
+  bann=document.createElement("div");
+  bann.className="pwa-install";
+  bann.setAttribute("role","dialog");
+  bann.setAttribute("aria-label",T.t);
+  var ic='<img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:10px;flex:none">';
+  var btns = ios
+    ? '<button type="button" class="sec" data-pwa="ok">OK</button>'
+    : '<button type="button" data-pwa="go">'+T.b+'</button><button type="button" class="sec" data-pwa="no">'+T.n+'</button>';
+  bann.innerHTML='<div style="display:flex;gap:10px;align-items:center">'+ic+
+    '<div style="flex:1;min-width:0"><b style="display:block;font-size:.95rem">'+T.t+'</b>'+
+    '<span style="font-size:.8rem;opacity:.8;line-height:1.25;display:block">'+(ios?T.ios:T.d)+'</span></div></div>'+
+    '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">'+btns+'</div>';
+  bann.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9500;max-width:420px;margin:0 auto;padding:12px;border-radius:14px;background:var(--card,#1e1e1b);color:var(--txt,#eee);border:2px solid var(--blue,#6ea8ff);box-shadow:0 10px 30px rgba(0,0,0,.55)";
+  bann.addEventListener("click",function(ev){
+    var b=ev.target.closest("[data-pwa]"); if(!b) return;
+    var a=b.getAttribute("data-pwa");
+    if(a==="go"&&window.__pwaPrompt){window.__pwaPrompt.prompt();window.__pwaPrompt=null}
+    fermer();
+  });
+  document.body.appendChild(bann);
+}
+
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault(); window.__pwaPrompt=e; afficher(false);
+});
+window.addEventListener("appinstalled",function(){ window.__pwaPrompt=null; fermer(); });
+
+if(IS_IOS){
+  window.addEventListener("load",function(){ setTimeout(function(){ afficher(true) },2500) });
+}
+})();
 </script>
 <script>
 (function(){

@@ -1,0 +1,32 @@
+# L4L — liste complémentaire (bouton L4L)
+# Un prénom par ligne. Les lignes vides et celles qui commencent par # sont ignorées.
+# Après modification, lancer « python build.py » pour régénérer data/joueurs.js (ouverture sans serveur).
+Michel
+Claire
+Rémi
+Marion
+Matthew
+Ludivine
+Luc
+Oscar
+Louise
+Margot
+Élise
+Simon
+Mathilde
+MarionL
+Hubert
+Sabine
+Isabelle
+Christophe
+Cédric
+Madeleine
+Florence
+Graham
+Nolan
+Loris
+Léane
+Vitali
+Jeannelle
+Félix
+Stéphanie

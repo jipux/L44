@@ -1,8 +1,7 @@
 /* ===== 3. ÉTAT — constantes, état (S, UI), persistance ===== */
 var LISTE_JOUEURS=[];
 var LISTE_BASE=[];
-/* Liste de base des joueurs, intégrée au fichier (aucun fichier externe) */
-var LISTE_JOUEURS_DEFAUT=["Jean-Marie","Odile","Jean-Pascal","Julien","Alexandre","Martin","Dominique","Martine F.","Marie-Claire","Emmanuel","Alexine","Héléna","Antonin","François","Régine","Christine","Nicolas","Elsa","Julie","Martine D.","Jean-Michel","Marie","Benoît D.","Benoît L.","Sirius","Béthanie"];
+/* Liste de base des joueurs : voir data/joueurs.js */
 var OPTIONS_CARTES=[[20],[24],[28],[32],[36],[40],[44],[48],[52]];
 var GAINS=(function(){try{return normGains(JSON.parse(localStorage.getItem("ascGains")||"null"))}catch(e){return normGains(null)}})();
 function memoriserGains(){try{lsSet("ascGains",JSON.stringify(GAINS))}catch(e){}}

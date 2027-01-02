@@ -38,7 +38,17 @@ document.body.classList.toggle("theme-sombre",UIDark);
 try{document.documentElement.classList.toggle("theme-sombre",UIDark)}catch(e){}
 if(window.majLibellesTheme)window.majLibellesTheme();
 }
+async function lireListeTxt(url){
+var r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw new Error(url);
+var t=await r.text(),o=[];
+t.split("\n").forEach(function(l){l=l.trim();if(l&&l.charAt(0)!=="#")o.push(l)});
+return o;
+}
 async function chargerJoueurs(){
+if(!window.JOUEURS_INLINE&&/^https?:$/.test(location.protocol)&&typeof fetch==="function"){
+try{var a1=await lireListeTxt("data/joueurs/L44.txt");if(a1.length)LISTE_JOUEURS_DEFAUT=a1}catch(e){}
+try{var a2=await lireListeTxt("data/joueurs/L4L.txt");if(a2.length)LISTE_L4L=a2}catch(e){}
+}
 var base=LISTE_JOUEURS_DEFAUT;
 LISTE_BASE=base.map(function(n){return String(n).trim()}).filter(Boolean);
 var masque=false;try{masque=localStorage.getItem("ascBaseVide")==="1"}catch(e){}

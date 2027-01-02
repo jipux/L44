@@ -944,7 +944,8 @@ var fs=18,cv=document.createElement("canvas").getContext("2d");
 while(fs>11){cv.font="700 "+fs+"px "+cs.fontFamily;var w1=cv.measureText(titre).width;cv.font=fs+"px "+cs.fontFamily;if(Math.max(w1,ligne?cv.measureText(ligne).width:0)<=W-28)break;fs-=.5}
 var bg=getComputedStyle(document.body).backgroundColor;
 if(!bg||bg==="transparent"||/rgba\(0, 0, 0, 0\)/.test(bg))bg=getComputedStyle(document.documentElement).backgroundColor;
-if(!bg||bg==="transparent"||/rgba\(0, 0, 0, 0\)/.test(bg))bg="#ffffff";
+if(!bg||bg==="transparent"||/rgba\(0, 0, 0, 0\)/.test(bg))bg=(getComputedStyle(document.body).getPropertyValue("--bg")||"").trim();
+if(!bg||!(/^#|^rgb/.test(bg)))bg="#1a1a18";
 var ff=String(cs.fontFamily||"sans-serif").replace(/"/g,"'");
 var inner=new XMLSerializer().serializeToString(svg).replace(/^<svg[^>]*>/,"").replace(/<\/svg>\s*$/,"");
 var syn=bloc.querySelector(".graphe-synth"),sg="",HS=0;
